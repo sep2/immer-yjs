@@ -16,7 +16,7 @@ jobs:
         needs: ci
         runs-on: ubuntu-latest
         outputs:
-            release_created: ${{ steps.release.outputs.release_created }}
+            releases_created: ${{ steps.release.outputs.releases_created }}
         steps:
             - uses: googleapis/release-please-action@v5
               id: release
@@ -26,7 +26,7 @@ jobs:
 
     publish:
         needs: release-please
-        if: ${{ needs.release-please.outputs.release_created == 'true' }}
+        if: ${{ needs.release-please.outputs.releases_created == 'true' }}
         permissions:
             contents: read
             id-token: write
