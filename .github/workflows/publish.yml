@@ -36,7 +36,14 @@ jobs:
               run: yarn turbo run build --filter=immer-yjs
             - name: Copy readme into package
               run: yarn workspace immer-yjs copy-readme
+            - name: DEBUG - is an OIDC token obtainable?
+              run: |
+                  echo "ACTIONS_ID_TOKEN_REQUEST_URL   : ${ACTIONS_ID_TOKEN_REQUEST_URL:+SET}${ACTIONS_ID_TOKEN_REQUEST_URL:-UNSET}"
+                  echo "ACTIONS_ID_TOKEN_REQUEST_TOKEN : ${ACTIONS_ID_TOKEN_REQUEST_TOKEN:+SET}${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-UNSET}"
+                  echo "npm version                    : $(npm --version)"
+                  echo "--- generated .npmrc ---"
+                  cat "$NPM_CONFIG_USERCONFIG" || true
             # Authenticated via OIDC trusted publishing
             - name: Stage publish to npm (awaits 2FA approval)
-              run: npm stage publish --access public
+              run: npm stage publish --access public --loglevel verbose
               working-directory: packages/immer-yjs
